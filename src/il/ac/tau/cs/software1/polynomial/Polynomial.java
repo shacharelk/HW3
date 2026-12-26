@@ -108,7 +108,7 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		double result = 0;
 		for(int i = 0; i <= getDegree(); i++){
-			result = result + Math.pow(x, i) * this.coefficients[i];
+			result = result + Math.pow(x, i) * getCoefficient(i);
 		}
 		return result;
 	}
@@ -121,8 +121,16 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = getDegree();
+		if(degree == 0){
+			return new Polynomial();
+		}
+		double[] polynomialDerivation = new double[degree]; 
+		for(int i = 1; i <= degree; i++){
+			polynomialDerivation[i - 1] = getCoefficient(i)*i;
+		}
+		Polynomial derivation = new Polynomial(polynomialDerivation);
+		return derivation;
 	}
 
 	/*
