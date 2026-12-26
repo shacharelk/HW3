@@ -78,18 +78,28 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int newDegree = Math.max(getDegree(), polynomial.getDegree());
+		double[] polynomialSum = new double[newDegree + 1];
+		for(int i = 0; i <= newDegree; i++){
+			polynomialSum[i] = getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		Polynomial sum = new Polynomial(polynomialSum);
+		return sum;
 	}
 
 	/*
 	 * Multiplies this polynomial by the number a, and returns the result as a new polynomial.
 	 *
 	 * @post: this polynomial is not changed
-	 */
+	 */	
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		int degree = getDegree();
+		double[] polynomialMltiplied = new double[degree + 1];
+		for(int i = 0; i <= degree; i++){
+			polynomialMltiplied[i] = a * getCoefficient(i);
+		}
+		Polynomial multiplied = new Polynomial(polynomialMltiplied);		
+		return multiplied;
 	}
 
 	/*
