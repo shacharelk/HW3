@@ -7,7 +7,7 @@ package il.ac.tau.cs.software1.riddle.c;
 public class A {
 	
 	private int k = 1;
-	private int l;
+	private static int l;
 	
 	public A(int l) {
 		this.l=l;
@@ -46,7 +46,7 @@ public class A {
 		return l;
 	}
 
-	public short getThird(int i) {
+	public int getThird(int i) {
 		System.out.println("006");
 		return k;
 	}
