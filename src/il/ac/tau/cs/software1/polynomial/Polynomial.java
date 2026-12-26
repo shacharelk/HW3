@@ -106,8 +106,11 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0;
+		for(int i = 0; i <= getDegree(); i++){
+			result = result + Math.pow(x, i) * this.coefficients[i];
+		}
+		return result;
 	}
 
 	/*
